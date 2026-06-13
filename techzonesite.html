@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techzone Gadget Store</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #0f1115;
+            --card-bg: #1a1d24;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #00d2ff;
+            --accent-hover: #00a3cc;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(15, 17, 21, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 50px; z-index: 1000;
+            border-bottom: 1px solid #2d3748;
+        }
+
+        .logo { font-size: 24px; font-weight: bold; color: var(--text-main); letter-spacing: 1px; }
+        .logo span { color: var(--accent); }
+
+        nav ul { list-style: none; display: flex; gap: 30px; }
+        nav ul li a {
+            text-decoration: none; color: var(--text-main); font-weight: 500;
+            transition: color 0.3s ease; padding-bottom: 5px;
+        }
+        
+        nav ul li a:hover { color: var(--accent); }
+        
+        /* The active class for the Scrollspy feature */
+        nav ul li a.active {
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        /* --- SECTIONS & LAYOUT --- */
+        section { padding: 100px 50px 60px; min-height: 80vh; }
+        .section-title { font-size: 32px; margin-bottom: 30px; border-bottom: 2px solid var(--card-bg); padding-bottom: 10px; }
+
+        /* About Section */
+        #about p { max-width: 800px; color: var(--text-muted); font-size: 18px; margin-bottom: 20px; }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        /* Product Cards */
+        .card {
+            background: var(--card-bg); border-radius: 12px; padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center; border: 1px solid #2d3748;
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); }
+        
+        .img-placeholder {
+            width: 100%; height: 180px; background: #2d3748; 
+            border-radius: 8px; margin-bottom: 15px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-muted); font-size: 40px;
+        }
+
+        .card h3 { font-size: 20px; margin-bottom: 10px; }
+        .card p { color: var(--text-muted); font-size: 14px; margin-bottom: 15px; height: 40px; }
+        .card .price { font-size: 22px; font-weight: bold; color: var(--accent); margin-bottom: 15px; }
+        
+        .btn {
+            background: var(--accent); color: #000; border: none; padding: 10px 20px;
+            border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%;
+            transition: background 0.3s ease;
+        }
+        .btn:hover { background: var(--accent-hover); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { flex-direction: column; padding: 15px; gap: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            section { padding: 120px 20px 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Techzone<span>.</span> Gadgets</div>
+        <nav>
+            <ul>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#mobiles" class="nav-link">Mobiles</a></li>
+                <li><a href="#laptops" class="nav-link">Laptops</a></li>
+                <li><a href="#accessories" class="nav-link">Accessories</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">About Techzone</h2>
+        <p>Welcome to Techzone Gadget Store, your ultimate destination for cutting-edge technology. We specialize in providing high-performance, reliable consumer electronics for enthusiasts and professionals alike.</p>
+        <p>Whether you're looking for the ultimate flagship smartphone, a powerhouse workstation laptop, or high-fidelity audio accessories, we curate only the best devices to elevate your digital lifestyle.</p>
+    </section>
+<hr>
+    <section id="mobiles">
+        <h2 class="section-title">Mobile Phones</h2>
+        <div class="product-grid">
+            <div class="card">
+                <img src="Pictures/s24fe.jpeg" alt="Samsung Galaxy S24 FE" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>Samsung Galaxy S24 FE</h3>
+                <p>Flagship features at an incredible value. AI-powered cameras.<br>
+                <a href="https://www.gsmarena.com/samsung_galaxy_s24_fe-13262.php" target="_blank">View Details</a></p><br>
+                <div class="price">Rs.129,900</div>
+                <button class="btn" onclick="addToCart('Samsung Galaxy S24 FE')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="Pictures/pixel7.jpeg" alt="Google Pixel 7 Pro" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>Google Pixel 7 Pro</h3>
+                <p>Pure Android experience with unparalleled computational photography.<br>
+                <a href="https://www.gsmarena.com/google_pixel_7_pro-11908.php" target="_blank">View Details</a></p><br><br>
+                <div class="price">Rs.119,000</div>
+                <button class="btn" onclick="addToCart('Google Pixel 7 Pro')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="Pictures/s23u.jpeg" alt="Samsung Galaxy S23 Ultra" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>Samsung Galaxy S23 Ultra</h3>
+                <p>The ultimate powerhouse with S-Pen integration and 200MP camera.<br>
+                <a href="https://www.gsmarena.com/samsung_galaxy_s23_ultra-12024.php" target="_blank">View Details</a></p><br>
+                <div class="price">Rs.145,000</div>
+                <button class="btn" onclick="addToCart('Samsung Galaxy S23 Ultra')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="Pictures/oneplus.jpeg" alt="OnePlus 12" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>OnePlus 12</h3>
+                <p>Insane fast charging and exceptionally smooth performance.<br>
+                <a href="https://www.gsmarena.com/oneplus_12-12725.php" target="_blank">View Details</a></p><br>
+                <div class="price">Rs.132,900</div>
+                <button class="btn" onclick="addToCart('OnePlus 12')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="Pictures/sonyxp.jpeg" alt="Sony Xperia 1 V" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>Sony Xperia 1 V</h3>
+                <p>For the true creator: 4K OLED display and pro-level manual camera controls.<br>
+                <a href="https://www.gsmarena.com/sony_xperia_1_v-12263.php" target="_blank">View Details</a></p><br>
+                <div class="price">Rs.229,000</div>
+                <button class="btn" onclick="addToCart('Sony Xperia 1 V')">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+<hr>
+    <section id="laptops">
+        <h2 class="section-title">Laptops</h2>
+        <div class="product-grid">
+            <div class="card">
+                <img src="Pictures/dellxps.jpeg" alt="Dell XPS 15" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>Dell XPS 15</h3>
+                <p>Stunning InfinityEdge display perfect for creatives and developers.<br>
+                <a href="https://www.dell.com/support/manuals/en-lk/xps-15-9560-laptop/xps-15-9560-setupandspecifications/dimensions-and-weight?guid=guid-8ff6396a-452e-49db-9347-ebc367d6d9ef&lang=en-us" target="_blank">View Details</a></p><br><br>
+                <div class="price">Rs.233,000</div>
+                <button class="btn" onclick="addToCart('Dell XPS 15')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="Pictures/lenovotp.jpeg" alt="Lenovo ThinkPad X1" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>Lenovo ThinkPad X1</h3>
+                <p>Legendary keyboard and military-grade durability for business.<br>
+                <a href="https://support.lenovo.com/ph/en/solutions/pd030763-details-specifications-thinkpad-x1-carbon-type-20a7-20a8" target="_blank">View Details</a></p><br>
+                <div class="price">Rs.216,000</div>
+                <button class="btn" onclick="addToCart('Lenovo ThinkPad X1')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="Pictures/rog.jpeg" alt="ASUS ROG Zephyrus" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>ASUS ROG Zephyrus</h3>
+                <p>Thin, light, and packed with RTX graphics for elite gaming.<br>
+                <a href="https://rog.asus.com/laptops/rog-zephyrus/rog-zephyrus-g14-2026-gu405/spec/" target="_blank">View Details</a></p><br>
+                <div class="price">Rs.343,900</div>
+                <button class="btn" onclick="addToCart('ASUS ROG Zephyrus')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="Pictures/spectre.jpeg" alt="HP Spectre x360" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>HP Spectre x360</h3>
+                <p>Premium 2-in-1 convertible with exceptional battery life.<br>
+                <a href="https://support.hp.com/us-en/document/ish_6489791-6489772-16" target="_blank">View Details</a></p><br>
+                <div class="price">Rs.289,000</div>
+                <button class="btn" onclick="addToCart('HP Spectre x360')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="Pictures/razer.jpeg" alt="Razer Blade 15" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>Razer Blade 15</h3>
+                <p>CNC aluminum chassis. The sleekest Windows gaming machine.<br>
+                <a href="https://www.razer.com/gaming-laptops/razer-blade-15-2022?srsltid=AfmBOopE8LdBGjM1eeAGwkZWeOrYfC92CtHMBrzU5FtXWxA6KnOZZZrT" target="_blank">View Details</a></p><br>
+                <div class="price">Rs.409,000</div>
+                <button class="btn" onclick="addToCart('Razer Blade 15')">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+<hr>
+    <section id="accessories">
+        <h2 class="section-title">Accessories</h2>
+        <div class="product-grid">
+            <div class="card">
+                <img src="Pictures/sonye.jpeg" alt="Sony WH-1000XM5" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>Sony WH-1000XM5</h3>
+                <p>Industry-leading noise cancellation over-ear headphones.<br>
+                <a href="https://www.gsmarena.com/sony_wf1000xm5_review-news-59837.php" target="_blank">View Details</a></p><br>
+                <div class="price">Rs.98,900</div>
+                <button class="btn" onclick="addToCart('Sony WH-1000XM5')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="Pictures/swatch.jpeg" alt="Samsung Galaxy Watch 6" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>Samsung Galaxy Watch 6</h3>
+                <p>Comprehensive health tracking wrapped in a sleek design.<br>
+                <a href="https://www.gsmarena.com/samsung_galaxy_watch6-12437.php" target="_blank">View Details</a></p><br>
+                <div class="price">Rs.88,500</div>
+                <button class="btn" onclick="addToCart('Samsung Galaxy Watch 6')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="Pictures/mxmas.jpeg" alt="Logitech MX Master 3S" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>Logitech MX Master 3S</h3>
+                <p>The ultimate wireless productivity mouse with ultra-fast scrolling.<br>
+                <a href="https://hub.sync.logitech.com/mx-master-3s/post/specifications---mx-master-3s-for-business-YAOnlMzTGrkzjuy" target="_blank">View Details</a>
+                </p><br>
+                <div class="price">Rs.23,800</div>
+                <button class="btn" onclick="addToCart('Logitech MX Master 3S')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="Pictures/anker.jpeg" alt="Anker 737 Power Bank" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>Anker 737 Power Bank</h3>
+                <p>24,000mAh capacity to keep all your high-draw devices charged.<br>
+                <a href="https://service.anker.com/article-description/Introduction-to-the-Anker-737-Power-Bank-24K-A1289" target="_blank">View Details</a></p><br>
+                <div class="price">Rs.21,500</div>
+                <button class="btn" onclick="addToCart('Anker 737 Power Bank')">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="Pictures/gbuds.jpeg" alt="Google Pixel Buds Pro" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <h3>Google Pixel Buds Pro</h3>
+                <p>Premium wireless earbuds with silent seal active noise cancellation.<br>
+                <a href="https://www.gsmarena.com/google_pixel_buds_pro_2_review-news-65259.php" target="_blank">View Details</a></p><br>
+                <div class="price">Rs.67,500</div>
+                <button class="btn" onclick="addToCart('Google Pixel Buds Pro')">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Alert function for adding items to cart
+        function addToCart(productName) {
+            alert(`Success! ${productName} has been added to your cart.`);
+        }
+
+        // Scrollspy Functionality: Changes Nav Link colors based on scroll position
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            
+            // Determine which section we are currently in
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - sectionHeight / 3) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            // Remove active class from all, add to the current one
+            navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
